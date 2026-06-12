@@ -1903,6 +1903,11 @@ mod tests {
             repo_root: "/repo/herdr".into(),
             checkout_path: format!("/repo/worktree-{ws_idx}").into(),
             is_linked_worktree: ws_idx != 0,
+            workspace_name: if ws_idx == 0 {
+                "default".into()
+            } else {
+                format!("worktree-{ws_idx}")
+            },
         });
     }
 
@@ -2559,12 +2564,14 @@ mod tests {
                     path: "/repo/herdr".into(),
                     branch: Some("main".into()),
                     is_linked_worktree: false,
+                    workspace_name: "default".into(),
                     already_open_ws_idx: Some(0),
                 },
                 crate::app::state::WorktreeOpenEntry {
                     path: "/repo/herdr-issue".into(),
                     branch: Some("worktree/issue".into()),
                     is_linked_worktree: true,
+                    workspace_name: "default".into(),
                     already_open_ws_idx: None,
                 },
             ],
@@ -2813,6 +2820,7 @@ mod tests {
             workspace_id: "issue".into(),
             repo_root: "/repo/herdr".into(),
             path: "/repo/herdr-issue".into(),
+            workspace_name: "default".into(),
             error: None,
             removing: false,
             force_confirmation: false,
@@ -2841,6 +2849,7 @@ mod tests {
             workspace_id: "issue".into(),
             repo_root: "/repo/herdr".into(),
             path: "/repo/herdr-issue".into(),
+            workspace_name: "default".into(),
             error: None,
             removing: false,
             force_confirmation: false,
